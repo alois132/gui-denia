@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>DENIA://term</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <canvas id="rain" aria-hidden="true"></canvas>
+  <div class="erosion" aria-hidden="true"></div>
+  <div class="barrier" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="vignette" aria-hidden="true"></div>
+  <div class="flare" aria-hidden="true"></div>
+
+  <div class="app">
+    <header class="top">
+      <div class="brand">
+        <span class="prompt">DENIA</span><span class="sep">◇</span><span class="path">运行中</span>
+        <span class="caret">◈</span>
+        <span class="tag">v0.1</span>
+      </div>
+      <div class="meta">
+        <span id="model" class="pill">booting…</span>
+        <button id="cfg-open" class="ghost">模型配置</button>
+        <button id="reset" class="ghost">新会话</button>
+      </div>
+    </header>
+
+    <main id="chat" class="chat">
+      <div class="empty" id="empty">
+        <h1 class="logo">
+          <span class="logo-main" data-text="DENIA">DENIA</span>
+          <span class="logo-sub">void terminal · 虚质终端</span>
+        </h1>
+        <p class="lead">看一眼窗口，再决定点哪儿——它就是这么把事做完的。</p>
+        <p class="ready">系统<b>就绪</b> · 等待输入 <span class="blink">▮</span></p>
+        <div class="chips">
+          <button data-text="帮我算 12+34">算 12+34</button>
+          <button data-text="先截图看看当前窗口，然后帮我算 100/8">截图并算 100/8</button>
+          <button data-text="看一下当前浏览器在访问哪个页面">读浏览器地址</button>
+        </div>
+      </div>
+    </main>
+
+    <footer class="bottom">
+      <div class="composer">
+        <span class="caret-line">▸</span>
+        <textarea id="input" rows="1" placeholder="输入指令 … Enter 执行 / Shift+Enter 换行" spellcheck="false"></textarea>
+        <button id="send" class="primary">发送</button>
+      </div>
+      <div class="hint">
+        <span id="host">--</span>
+        <span class="sep">|</span>
+        <span id="tools">tools: --</span>
+        <span class="sep">|</span>
+        <span class="dim">会话 ~/Library/Application Support/denia</span>
+      </div>
+    </footer>
+  </div>
+
+  <div class="overlay" id="settings" hidden>
+    <div class="panel" role="dialog" aria-label="model config">
+      <div class="panel-head">
+        <span>◇ 模型配置</span>
+        <button id="cfg-close" class="ghost">关闭</button>
+      </div>
+
+      <label class="field">
+        <span>接口地址</span>
+        <input id="cfg-base" spellcheck="false" autocomplete="off" placeholder="https://api.openai.com/v1">
+      </label>
+
+      <label class="field">
+        <span>模型名</span>
+        <input id="cfg-model" spellcheck="false" autocomplete="off" placeholder="ep-xxxxxxxx / hy4-flash">
+      </label>
+
+      <label class="field">
+        <span>密钥</span>
+        <input id="cfg-key" type="password" spellcheck="false" autocomplete="off" placeholder="留空表示沿用已保存的 key">
+      </label>
+
+      <div class="panel-hint" id="cfg-hint">读取中…</div>
+      <div class="panel-status" id="cfg-status"></div>
+
+      <div class="panel-actions">
+        <button id="cfg-test">测试连接</button>
+        <button id="cfg-save" class="primary">保存</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/markdown.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>

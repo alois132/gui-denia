@@ -1,0 +1,61 @@
+# ============================================================
+#  Denia · 不该进仓库的东西
+#  原则：编译产物、本地配置、任何密钥/凭据、运行数据，一律忽略
+# ============================================================
+
+# ---------- 编译产物 ----------
+/bin/
+*.exe
+*.dll
+*.dylib
+*.so
+*.a
+*.test
+*.out
+*.prof
+
+# ---------- 本地配置与密钥（最重要） ----------
+# 模型配置里有 api_key，只在 ~/.config/denia/config.json 存在，绝不入库
+config.json
+config.*.json
+*.local.json
+mcp.json
+.env
+.env.*
+*.env
+secrets.*
+secrets/
+*.pem
+*.key
+*.p8
+*.p12
+*.pfx
+*.mobileprovision
+*.provisionprofile
+credentials*
+*.token
+
+# ---------- 运行数据 ----------
+# 会话记录（可能含对话内容）
+*.jsonl
+*.log
+logs/
+shots/
+*.shot.png
+*.shot.jpg
+
+# ---------- 系统 / 编辑器 ----------
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.codebuddy/
+.codewiki/
+
+# ---------- 依赖 ----------
+node_modules/
+tools/node_modules/
+package-lock.json
