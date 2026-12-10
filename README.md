@@ -161,3 +161,7 @@ make build       # 产出 bin/denia
 
 本项目是一个用于学习「GUI Agent 如何工程化」的骨架：重点在观察表征、动作抽象、失败恢复与
 工具编排，而不是 UI 复刻。请仅在你拥有权限的设备和应用上使用。
+
+## License
+
+[MIT](LICENSE) © 2026 aloiswang
